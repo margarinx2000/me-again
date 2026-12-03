@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Me, Again — a puzzle about helping yourself</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="720" height="528"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <span id="hud-level">Level 1</span>
+      <span id="hud-loops">Loop 1</span>
+    </div>
+    <div class="hud-right">
+      <button id="btn-hint" class="hud-btn" title="Show hint">?</button>
+      <button id="btn-mute" class="hud-btn" title="Mute (M)">&#128266;</button>
+      <button id="btn-pause" class="hud-btn" title="Pause (Esc)">&#10073;&#10073;</button>
+    </div>
+    <div id="hud-hint" class="hidden"></div>
+  </div>
+
+  <!-- transient center banner -->
+  <div id="banner" class="hidden"></div>
+
+  <!-- TITLE -->
+  <div id="screen-title" class="screen">
+    <div class="title-card">
+      <div class="title-ghost">Me, <span>Again</span></div>
+      <p class="tagline">A puzzle about helping yourself.<br>Your second player is you, one loop ago.</p>
+      <div class="menu">
+        <button id="btn-play" class="big-btn">Play</button>
+        <button id="btn-howto" class="menu-btn">How to play</button>
+        <button id="btn-levels" class="menu-btn">Level select</button>
+      </div>
+      <p class="controls-line">Move: Arrow keys or WASD &nbsp;&middot;&nbsp; Wait: Space &nbsp;&middot;&nbsp; End loop: L or the clock tile<br>
+      Reset level: R &nbsp;&middot;&nbsp; Pause: Esc &nbsp;&middot;&nbsp; Mute: M</p>
+    </div>
+  </div>
+
+  <!-- HOW TO -->
+  <div id="screen-howto" class="screen hidden">
+    <div class="panel">
+      <h2>How to play</h2>
+      <div class="howto-body">
+        <p><b>1.</b> Move with the arrow keys or WASD. Every move you make is recorded.</p>
+        <p><b>2.</b> End the loop by stepping on the golden <b>clock tile</b>, or by pressing <b>L</b> anywhere. Time resets.</p>
+        <p><b>3.</b> An <b>echo</b> of you now replays everything you just did, one step for every step you take. Echoes are ghosts: spikes cannot hurt them.</p>
+        <p><b>4.</b> Cooperate with yourself. Let an echo hold a <b>pressure plate</b> to keep a door open, or push a <b>crate</b> for you.</p>
+        <p><b>5.</b> Press <b>Space</b> to wait in place. Waiting is a move too, and your echoes will remember it.</p>
+        <p><b>6.</b> Everybody, you and every echo, must reach an <b>exit ring</b> in the same loop to clear the room. An echo that finishes its recording standing on the clock tile returns home safely.</p>
+        <p><b>7.</b> Spikes end your loop attempt. Press <b>R</b> to restart a room from scratch.</p>
+      </div>
+      <button id="btn-howto-back" class="big-btn">Got it</button>
+    </div>
+  </div>
+
+  <!-- LEVEL SELECT -->
+  <div id="screen-select" class="screen hidden">
+    <div class="panel">
+      <h2>Level select</h2>
+      <div id="level-grid"></div>
+      <button id="btn-select-back" class="big-btn">Back</button>
+    </div>
+  </div>
+
+  <!-- PAUSE -->
+  <div id="screen-pause" class="screen hidden">
+    <div class="panel small">
+      <h2>Paused</h2>
+      <div class="menu">
+        <button id="btn-resume" class="big-btn">Resume</button>
+        <button id="btn-restart" class="menu-btn">Restart level (R)</button>
+        <button id="btn-quit" class="menu-btn">Level select</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL CLEAR -->
+  <div id="screen-clear" class="screen hidden">
+    <div class="panel small">
+      <h2 id="clear-title">Room cleared</h2>
+      <div id="clear-stars" class="stars"></div>
+      <p id="clear-stats"></p>
+      <div class="menu">
+        <button id="btn-next" class="big-btn">Next room</button>
+        <button id="btn-replay" class="menu-btn">Play again</button>
+        <button id="btn-clear-select" class="menu-btn">Level select</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAME COMPLETE -->
+  <div id="screen-complete" class="screen hidden">
+    <div class="panel">
+      <h2>You helped yourself.</h2>
+      <p id="complete-stats"></p>
+      <p class="tagline">Every echo was you. Every door you held open, you held open for yourself.<br>Thanks for playing <b>Me, Again</b>.</p>
+      <div class="menu">
+        <button id="btn-complete-select" class="big-btn">Level select</button>
+        <button id="btn-complete-title" class="menu-btn">Title screen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOUCH CONTROLS (touch devices / narrow screens only, see style.css) -->
+  <div id="touch-controls">
+    <div class="tc-dpad">
+      <button class="tc-btn tc-up" data-key="ArrowUp" data-repeat="1" aria-label="Move up">&#9650;</button>
+      <button class="tc-btn tc-left" data-key="ArrowLeft" data-repeat="1" aria-label="Move left">&#9664;</button>
+      <button class="tc-btn tc-wait" data-key="Space" aria-label="Wait one beat">Wait</button>
+      <button class="tc-btn tc-right" data-key="ArrowRight" data-repeat="1" aria-label="Move right">&#9654;</button>
+      <button class="tc-btn tc-down" data-key="ArrowDown" data-repeat="1" aria-label="Move down">&#9660;</button>
+    </div>
+    <div class="tc-actions">
+      <button class="tc-btn" data-key="KeyL">Loop</button>
+      <button class="tc-btn" data-key="KeyR">Reset</button>
+      <button class="tc-btn" data-key="Escape">Pause</button>
+      <button class="tc-btn" data-key="KeyM">Mute</button>
+    </div>
+  </div>
+</div>
+<pre id="autotest-output" class="hidden"></pre>
+<script src="game.js"></script>
+</body>
+</html>
